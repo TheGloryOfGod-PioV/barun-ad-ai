@@ -1,0 +1,78 @@
+/* 작업 보관함은 모든 테마와 가로·세로 메뉴에서 같은 색상 변수를 쓴다. */
+#workBtn { white-space:nowrap; position:relative; }
+#workBtn i { width:6px; height:6px; border-radius:50%; background:var(--muted); }
+#workBtn[data-save="saved"] i { background:var(--ok); box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 12%,transparent); }
+#workBtn[data-save="writing"] i { background:var(--key); }
+#workBtn[data-save="error"] i { background:var(--amber); }
+#workDialog, #workConfirm {
+  color:var(--text); background:var(--panel); box-shadow:var(--pop-shadow); border:1px solid var(--line);
+  border-radius:var(--round,18px); margin:auto; padding:0; width:min(572px,calc(100vw - 24px));
+  max-width:none; max-height:calc(100dvh - 32px); overflow:auto; font:inherit; word-break:keep-all;
+}
+#workDialog[open] { display:flex; flex-direction:column; }
+#workDialog::backdrop, #workConfirm::backdrop { background:#04091baf; }
+.work-head,.work-label,.work-save,.work-row,.work-decision { display:flex; gap:10px; align-items:center; }
+.work-head,.work-label { justify-content:space-between; }
+.work-head { flex:none; padding:20px 24px 16px; border-bottom:1px solid var(--line); }
+#workDialog h2, #workConfirm h2 { margin:0; font-size:21px; font-weight:750; }
+#workClose { border:1px solid var(--line); color:var(--text); background:var(--well); border-radius:10px; width:36px; height:36px; cursor:pointer; font:inherit; font-size:24px; line-height:1; }
+.work-body { overflow:auto; padding:20px 24px; display:grid; gap:21px; }
+.work-body section { min-width:0; }
+.work-box { background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:16px; }
+#workDialog h3,.work-label label { margin:0; font-size:16px; font-weight:700; }
+.work-save, .work-files { margin-top:10px; }
+.work-files { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+#workName { color:var(--text); background:var(--well); border:1px solid var(--line); border-radius:9px; font:inherit; font-size:16px; padding:11px 12px; min-width:0; flex:1; }
+#workDialog .btn,#workConfirm .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; font-size:15px; min-height:43px; padding:9px 13px; }
+#workDialog .ui-icon { width:18px; height:18px; }
+#workDialog .link { font-size:14px; color:var(--key); }
+.work-info,.work-count,#workStatus,#workTotal,#workList small,#workMessage { font-size:14px; line-height:1.55; margin:8px 0 0; color:var(--muted); }
+.work-count,#workStatus,#workTotal { color:var(--key); font-weight:650; }
+#workStatus { margin-top:3px; }
+#workList { margin-top:9px; }
+#workList small { display:block; margin:2px 0 0; }
+.work-row { font-size:15px; padding:11px 0; border-top:1px solid var(--line); }
+.work-row > div { flex:1; min-width:0; overflow-wrap:anywhere; }
+#workList .work-delete { color:var(--muted); font-size:14px; background:transparent; border:none; padding:6px; cursor:pointer; }
+#workList .work-delete:hover { color:var(--danger,#ee724d); }
+#workMessage { position:sticky; bottom:0; background:var(--well); padding:12px; border-radius:10px; color:var(--key); border:1px solid var(--line); margin:0; }
+#workMessage[data-error="true"],#workStatus[data-error="true"] { color:var(--amber); }
+#workConfirm { width:min(430px,calc(100vw - 24px)); padding:22px; }
+#workConfirmText { text-align:left; line-height:1.65; color:var(--text-2); white-space:pre-line; overflow-wrap:anywhere; }
+.work-decision { justify-content:flex-end; }
+#workDialog :focus-visible,#workConfirm :focus-visible { outline:2px solid var(--key); outline-offset:2px; }
+:root[data-nav="vertical"] #workBtn i { position:absolute; right:15%; top:12%; }
+@media(max-width:1080px) {
+  :root[data-nav="horizontal"] .bar :is(.tab,.nav-link) { padding-inline:8px; }
+  :root[data-nav="horizontal"] .bar .model-open b { max-width:92px; }
+}
+@media(max-width:960px) {
+  :root[data-nav="horizontal"] .bar .wide-name { display:none; }
+  :root[data-nav="horizontal"] .bar .short-name { display:inline; }
+  :root[data-nav="horizontal"] #workBtn i { position:absolute; right:5%; top:12%; }
+}
+@media(max-width:640px) {
+  :root[data-nav="horizontal"] .bar :is(.tab,.nav-link) { padding-inline:0; white-space:nowrap; }
+  :root[data-nav="horizontal"] .bar .tabs { flex:4; }
+  :root[data-nav="horizontal"] .bar .nav-link { flex:1; }
+  .work-head,.work-body { padding:15px; }
+  .work-box { padding:13px; }
+  .work-save { display:grid; }
+  #workName { width:100%; }
+  #workDialog .btn { font-size:14px; padding:8px; }
+  .work-row { flex-wrap:wrap; }
+  .work-row > div { flex-basis:100%; }
+}
+
+.key-controls {display:flex;gap:6px;align-items:center}
+.key-controls button {flex:1}
+.api-key-row:has(.unlink:not([hidden])) {grid-template-columns:145px minmax(0,1fr) 145px}
+.key-controls .unlink {color:var(--text); border:1px solid var(--line)}
+.vault-prompt {width:min(420px,92vw);box-sizing:border-box;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--panel,var(--well));color:var(--text);font:inherit}
+.vault-prompt::backdrop {background:#030c2099}
+.vault-prompt h2 {font-size:1.35rem;margin:0 0 12px}
+.vault-prompt label:not([hidden]) {display:grid;gap:6px;margin:14px 0}
+.vault-prompt input {min-width:0;background:var(--well);color:var(--text);font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px}
+#vaultHint {line-height:1.55}
+#vaultError {color:var(--warn,var(--text));font-weight:700}
+@media(max-width:650px) {.api-key-row:has(.unlink:not([hidden])) {grid-template-columns:minmax(0,1fr) 120px}}

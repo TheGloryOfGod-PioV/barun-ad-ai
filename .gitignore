@@ -1,0 +1,36 @@
+# Local credentials and private data
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.sqlite*
+*.db
+*.log
+*.jsonl
+*.zip
+*.7z
+*.bak
+*.m4a
+*.mp4
+*.pdf
+바른광고_*.json
+*.barun
+records/
+제출/
+data/chroma/
+private/
+output/
+tmp/
+# Local tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.coverage
+.vscode/
+.idea/
+.DS_Store
